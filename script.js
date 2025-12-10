@@ -40,37 +40,58 @@ let current = {
 }
 
 function enterNumber(event) {
-    const newDigit = event.target.textContent
-    let currentDisplay = number.textContent
-    current.number = parseFloat(currentDisplay + newDigit)
-    number.textContent = current.number
+    // clear screen after final calculation
+    if (calculation.textContent.includes("=")) {
+        calculation.textContent = ""
+    }
+    // maximum digits to be entered
+    if (number.textContent.length < 11) {
+        const newDigit = event.target.textContent
+        number.textContent += newDigit
+        current.number = parseFloat(number.textContent)    
+    }
 }
 
 function enterOperation(event) {
-    const op = event.target.textContent
-    if (!calculation.textContent) {
-        current.result = current.number
-    } else {
-        current.result = operate(current.result, current.number, current.operation)
-    }
+    // only works if at least one number is entered first
+    if (number.textContent) {
+        const op = event.target.textContent
 
-    current.operation = op
-    calculation.textContent = `${current.result} ${op}`
-    number.textContent = ""
+        if (!calculation.textContent) {
+            current.result = current.number
+        } else {
+            current.result = operate(current.result, current.number, current.operation)
+        }
+
+        current.operation = op
+        calculation.textContent = `${current.result} ${op}`
+        number.textContent = ""
+    }
 }
 
 const digits = document.querySelectorAll(".digit")
 const operations = document.querySelectorAll(".operation")
 const equal = document.querySelector(".equal")
+const dot = document.querySelector(".dot")
 const calculation = document.querySelector("#calculation")
 const number = document.querySelector("#number")
 
 digits.forEach(digit => digit.addEventListener("click", enterNumber))
 operations.forEach(operation => operation.addEventListener("click", enterOperation))
+
 equal.addEventListener("click", () => {
-    let finalResult = operate(current.result, current.number, current.operation)
-    calculation.textContent = `${current.result} ${current.operation} ${current.number} = ${finalResult}`
-    number.textContent = finalResult
+    // only works if at least one number is entered and operation was previously selected
+    if (number.textContent && current.operation) {
+        let finalResult = operate(current.result, current.number, current.operation)
+        calculation.textContent = `${current.result} ${current.operation} ${current.number} = ${finalResult}`
+        current.operation = ""
+        number.textContent = ""
+    }
+})
+dot.addEventListener("click", () => {
+    if (!number.textContent.includes(".")) {
+        number.textContent += "."
+    }
 })
 
 
