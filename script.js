@@ -11,6 +11,10 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
+    if (b === 0) {
+        alert("Zero division! I'm gonna ignore that.\nContinue with your previous number.")
+        return a
+    }
     return a / b
 }
 
@@ -33,10 +37,14 @@ function operate(operand_1, operand_2, operation) {
     return result
 }
 
-let current = {
-    number: null,
+let calc = {
+    operand_1: null,
+    operand_2: null,
     operation: null,
     result: null,
+    getResult: function() {
+        this.result = operate(this.operand_1, this.operand_2, this.operation)
+    }
 }
 
 function enterNumber(event) {
@@ -73,6 +81,8 @@ const digits = document.querySelectorAll(".digit")
 const operations = document.querySelectorAll(".operation")
 const equal = document.querySelector(".equal")
 const dot = document.querySelector(".dot")
+const clear = document.querySelector(".clear")
+const del = document.querySelector(".delete")
 const calculation = document.querySelector("#calculation")
 const number = document.querySelector("#number")
 
@@ -93,6 +103,13 @@ dot.addEventListener("click", () => {
         number.textContent += "."
     }
 })
-
+clear.addEventListener("click", () => {
+    current.operation = ""
+    calculation.textContent = ""
+    number.textContent = ""
+})
+del.addEventListener("click", () => {
+    number.textContent = number.textContent.slice(0, -1)
+})
 
 
