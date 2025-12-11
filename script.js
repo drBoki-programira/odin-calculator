@@ -108,4 +108,23 @@ del.addEventListener("click", () => {
     number.textContent = number.textContent.slice(0, -1)
 })
 
+document.addEventListener("keydown", function(event) {
+        const pressedKey = event.key
+        const targetButton = document.querySelector(`button[data-key="${pressedKey}"]`)
 
+        if (targetButton) {
+            event.preventDefault()
+            targetButton.classList.add("is-pressed")
+            targetButton.click()
+        }
+    }
+)
+document.addEventListener("keyup", function(event) {
+    const pressedKey = event.key
+    const targetButton = document.querySelector(`button[data-key="${pressedKey}"]`)
+
+    if (targetButton) {
+        targetButton.classList.remove("is-pressed")
+    }
+}
+)

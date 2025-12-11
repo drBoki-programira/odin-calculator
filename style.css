@@ -59,4 +59,14 @@ button {
     font-family: Asimovian;
 }
 
+button:active {
+    background-color: #F4B342;
+    border-color: #DE1A58;
+    color: #DE1A58;
+}
 
+button.is-pressed {
+    background-color: #F4B342;
+    border-color: #DE1A58;
+    color: #DE1A58;
+}
