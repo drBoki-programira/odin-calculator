@@ -37,14 +37,10 @@ function operate(operand_1, operand_2, operation) {
     return result
 }
 
-let calc = {
-    operand_1: null,
-    operand_2: null,
+let current = {
+    number: null,
     operation: null,
     result: null,
-    getResult: function() {
-        this.result = operate(this.operand_1, this.operand_2, this.operation)
-    }
 }
 
 function enterNumber(event) {

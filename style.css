@@ -1,25 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Asimovian&display=swap');
+
+body {
+    background-color: #360185;
+    font-family: Asimovian;
+}
+
 .calc {
     width: 300px;
-    margin: auto;
-    padding: 10px;
-    border: 1px solid black;
+    margin: 50px auto;
+    padding: 50px 30px;
+    background-color: #8F0177;
+    border: 4px outset #360185;
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 5px;
+    gap: 20px;
 }
 
 .display {
     height: 100px;
-    border: 1px solid black;
+    border: 4px inset #360185;
+    border-radius: 8px;
+    background-color: #F4B342;
+    color: #360185;
 }
 
 #calculation {
-    height: 50px;
+    height: 30px;
+    padding: 5px;
+    font-size: 20px;
+    font-style: italic;
+    text-align: right;
 }
 
 #number {
     height: 50px;
+    padding: 5px;
+    font-size: 40px;
+    text-align: right;
 }
 
 .btns {
@@ -32,6 +51,12 @@
 
 button {
     flex: 1 0 20%;
+    background-color: #DE1A58;
+    border: 2px outset #F4B342;
+    border-radius: 4px;
+    color: #F4B342;
+    font-size: 25px;
+    font-family: Asimovian;
 }
 
 
